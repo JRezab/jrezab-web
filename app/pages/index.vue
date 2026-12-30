@@ -14,6 +14,20 @@ useSeoMeta({
   ogType: 'website'
 })
 
+// Pro vyhledávače: čí to je stránka, i se jménem bez háčků.
+useHead({
+  script: [{
+    type: 'application/ld+json',
+    innerHTML: () => JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        { '@type': 'WebSite', '@id': 'https://jrezab.cz/#web', 'url': 'https://jrezab.cz/', 'name': 'Jiří Řežáb', 'alternateName': 'jrezab.cz', 'about': { '@id': 'https://jrezab.cz/#ja' } },
+        { '@type': 'Person', '@id': 'https://jrezab.cz/#ja', 'url': 'https://jrezab.cz/', 'name': 'Jiří Řežáb', 'alternateName': 'Jiri Rezab', 'description': t('meta.description'), 'sameAs': ['https://github.com/JRezab'] }
+      ]
+    })
+  }]
+})
+
 const display = useTemplateRef('display')
 const scene = ref('uvod')
 const act = (id: string, action = '') => display.value?.act(id, action)
