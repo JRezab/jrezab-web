@@ -1,0 +1,105 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+@import "@fontsource-variable/handjet/full.css";
+@import "@fontsource-variable/atkinson-hyperlegible-next/wght.css";
+
+@theme static {
+  --font-sans: "Atkinson Hyperlegible Next Variable", "Segoe UI", sans-serif;
+  /* bodové písmo od Rosetty z Brna, tvar bodů se mění osou ELSH */
+  --font-dots: "Handjet Variable", "Atkinson Hyperlegible Next Variable", sans-serif;
+}
+
+/* Registrované, aby se daly prolínat: barvy celé stránky patří projektu, který je zrovna vidět. */
+@property --ground { syntax: "<color>"; inherits: true; initial-value: #940d4a; }
+@property --ink { syntax: "<color>"; inherits: true; initial-value: #f6e0ce; }
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #f6e0ce; }
+
+:root {
+  --cell: max(7px, calc(100vw / 128));
+  --gutter: 1.5rem;
+  --shape: 8;
+  --ground: #940d4a;
+  --ink: #f6e0ce;
+  --accent: #f6e0ce;
+  --ui-bg: var(--ground);
+  --ui-text: var(--ink);
+  --ui-text-highlighted: var(--ink);
+  --ui-text-inverted: var(--ground);
+  --ui-primary: var(--ink);
+  --ui-error: var(--ink);
+  --ui-radius: 0;
+  color-scheme: dark;
+  scrollbar-color: var(--ink) var(--ground);
+  scroll-behavior: smooth;
+  transition: --ground .7s ease, --ink .5s ease, --accent .5s ease;
+}
+:root[data-scene="hra"] { --ground: #3a4659; --ink: #f1ecdc; --accent: #f1ecdc; }
+:root[data-scene="gamella"] { --ground: #dedad3; --ink: #161412; --accent: #161412; color-scheme: light; }
+:root[data-scene="hudba"] { --ground: #f47a2a; --ink: #1a0b18; --accent: #1a0b18; color-scheme: light; }
+:root[data-scene="hunt"] { --ground: #2c3a2e; --ink: #e8e2d0; --accent: #ffd96a; }
+:root[data-scene="poznamky"] { --ground: #000000; --ink: #ffffff; --accent: #ffffff; }
+:root[data-scene="dalsi"] { --ground: #ffd35c; --ink: #1a0b18; --accent: #1a0b18; color-scheme: light; }
+
+@media (min-width: 64rem) {
+  :root { --gutter: calc(var(--cell) * 5); }
+}
+
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: clamp(1.125rem, .9rem + .4vw, 1.6rem);
+  line-height: 1.55;
+}
+::selection { background: var(--ink); color: var(--ground); }
+
+.nadpis {
+  font-family: var(--font-dots);
+  font-variation-settings: "ELSH" var(--shape), "ELGR" 1;
+  font-weight: 560;
+  line-height: .86;
+  letter-spacing: -.005em;
+  color: var(--accent);
+  text-wrap: balance;
+}
+/* sloupec s textem má 46 % šířky, nejdelší nadpis ho má vyplnit */
+.velky { font-size: clamp(3.6rem, 17vw, 7rem); }
+@media (min-width: 64rem) { .velky { font-size: clamp(4.5rem, 8vw, 11rem); } }
+
+.odkaz { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; }
+.odkaz:hover { text-decoration-thickness: 4px; }
+:where(a, button):focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+
+/* Displej: na mobilu panel nahoře, pod kterým projíždí text, na počítači celá stránka. */
+.displej { position: sticky; top: 0; height: 44svh; z-index: 20; background: var(--ground); }
+.displej canvas { display: block; width: 100%; height: 100%; }
+@media (min-width: 64rem) {
+  .displej { position: fixed; inset: 0; height: auto; z-index: 0; background: none; }
+}
+
+/* rohy zubaté po pixelech, stejně jako tlačítka v mojí hře */
+.zub {
+  --z: 5px;
+  clip-path: polygon(0 var(--z), var(--z) var(--z), var(--z) 0, calc(100% - var(--z)) 0, calc(100% - var(--z)) var(--z), 100% var(--z), 100% calc(100% - var(--z)), calc(100% - var(--z)) calc(100% - var(--z)), calc(100% - var(--z)) 100%, var(--z) 100%, var(--z) calc(100% - var(--z)), 0 calc(100% - var(--z)));
+}
+/* obrys by zubaté rohy uřízly, zaměření se proto kreslí dovnitř */
+.zub:focus-visible { outline: 2px solid var(--ground); outline-offset: -7px; }
+
+.pole {
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
+  border-bottom: 3px solid var(--ink);
+  color: var(--ink);
+  border-radius: 0;
+  padding: .8rem 1rem;
+  font-size: 1em;
+  /* bez vlastního přechodu: barvu už prolíná celá stránka */
+  transition: none;
+}
+.pole::placeholder { color: color-mix(in srgb, var(--ink) 65%, transparent); }
+.pole:hover { background: color-mix(in srgb, var(--ink) 18%, transparent); }
+.pole:focus { background: var(--ink); color: var(--ground); outline: none; }
+.pole:focus::placeholder { color: color-mix(in srgb, var(--ground) 70%, transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { transition: none; scroll-behavior: auto; }
+}

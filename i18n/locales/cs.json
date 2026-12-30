@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "title": "Jiří Řežáb, programátor",
+    "description": "Programuju weby, mobilní appky a nástroje do Windows. Taky hru o upírovi. Ukázky a kontakt."
+  },
+  "nav": { "label": "Hlavní", "projects": "Projekty", "contact": "Kontakt" },
+  "made": "Z čeho",
+  "state": "Stav",
+  "uvod": {
+    "text": "Programuju weby, mobilní appky a nástroje do Windows. Taky hru o upírovi.",
+    "write": "Napiš mi",
+    "work": "Co jsem vytvořil"
+  },
+  "hra": {
+    "text": "Akční dungeon crawler pro Steam. Hraješ za upíra a jediná surovina ve hře je krev.",
+    "slash": "Seknout",
+    "state": "Prototyp, momentálně ve vývoji"
+  },
+  "gamella": {
+    "text": "Web plzeňské stavební firmy, která se specializuje na obkladačské práce.",
+    "tiles": "Jiný obklad",
+    "state": "V provozu"
+  },
+  "hudba": {
+    "text": "Spotify, YouTube a vlastní nahrávky v jedné frontě.",
+    "play": "Pustit",
+    "pause": "Pozastavit",
+    "state": "V provozu"
+  },
+  "hunt": {
+    "text": "Overlay pro Hunt: Showdown 1896.",
+    "map": "Další mapa",
+    "code": "Kód na GitHubu",
+    "state": "Hotovo"
+  },
+  "poznamky": {
+    "title": "Poznámky",
+    "text": "Poznámky pro Android, které zůstávají v telefonu. Soukromé poznámky jsou zašifrované a odemyká je otisk prstu.",
+    "unlock": "Odemknout",
+    "lock": "Zamknout",
+    "state": "Hotovo",
+    "secret": "Tajné"
+  },
+  "dalsi": {
+    "title": "A ještě tohle",
+    "zoliky": { "name": "Underscore", "text": "Zapisovačka skóre pro partu, na žolíky i šipky. Každý píše body ze svého telefonu." },
+    "qr": { "name": "QR generátor", "text": "Vloží se odkaz, vypadne kód. Bez registrace, reklam a měření." }
+  },
+  "kontakt": {
+    "title": "Napiš mi",
+    "text": "Práce, nápad, nebo chyba na téhle stránce. Odpovím na e-mail, který vyplníš.",
+    "name": "Jméno",
+    "email": "E-mail",
+    "message": "Zpráva",
+    "send": "Odeslat zprávu",
+    "sent": "Odletělo.",
+    "reply": "Odpovím na {email}.",
+    "again": "Napsat další",
+    "test": "Zkušební režim: zpráva skončila jen v logu serveru.",
+    "errors": {
+      "name": "Vyplň jméno, ať vím, komu odpovídám.",
+      "email": "Tohle nevypadá jako e-mail. Zkontroluj ho, jinak nemám kam odpovědět.",
+      "message": "Napiš aspoň jednu větu.",
+      "long": "Zkrať to na {max} znaků.",
+      "tooMany": "Za poslední hodinu už od tebe pár zpráv přišlo. Zkus to prosím později.",
+      "failed": "Zpráva se neodeslala, chyba je na mojí straně. Text tu zůstal, zkus to za chvíli znovu."
+    }
+  }
+}

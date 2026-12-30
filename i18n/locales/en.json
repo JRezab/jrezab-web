@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "title": "Jiří Řežáb, developer",
+    "description": "I build websites, mobile apps and tools for Windows. And a game about a vampire. Samples and contact."
+  },
+  "nav": { "label": "Main", "projects": "Projects", "contact": "Contact" },
+  "made": "Built with",
+  "state": "Status",
+  "uvod": {
+    "text": "I build websites, mobile apps and tools for Windows. And a game about a vampire.",
+    "write": "Write to me",
+    "work": "What I’ve made"
+  },
+  "hra": {
+    "text": "An action dungeon crawler for Steam. You play a vampire, and the only resource in the game is blood.",
+    "slash": "Slash",
+    "state": "Prototype, currently in development"
+  },
+  "gamella": {
+    "text": "Website of a construction company in Pilsen that specialises in tiling.",
+    "tiles": "Different tiles",
+    "state": "Live"
+  },
+  "hudba": {
+    "text": "Spotify, YouTube and my own recordings in one queue.",
+    "play": "Play",
+    "pause": "Pause",
+    "state": "Live"
+  },
+  "hunt": {
+    "text": "An overlay for Hunt: Showdown 1896.",
+    "map": "Next map",
+    "code": "Code on GitHub",
+    "state": "Done"
+  },
+  "poznamky": {
+    "title": "Notes",
+    "text": "Notes for Android that stay on the phone. Private notes are encrypted and open with a fingerprint.",
+    "unlock": "Unlock",
+    "lock": "Lock",
+    "state": "Done",
+    "secret": "Diary"
+  },
+  "dalsi": {
+    "title": "And these",
+    "zoliky": { "name": "Underscore", "text": "A score keeper for a group of friends, for rummy or darts. Everyone enters points on their own phone." },
+    "qr": { "name": "QR generator", "text": "Paste a link, get a code. No sign-up, no ads, no tracking." }
+  },
+  "kontakt": {
+    "title": "Write to me",
+    "text": "Work, an idea, or a mistake on this page. I’ll reply to the email address you fill in.",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "send": "Send message",
+    "sent": "Off it went.",
+    "reply": "I’ll reply to {email}.",
+    "again": "Write another",
+    "test": "Test mode: the message only went to the server log.",
+    "errors": {
+      "name": "Fill in your name so I know who I’m replying to.",
+      "email": "That doesn’t look like an email address. Check it, or I’ll have nowhere to reply.",
+      "message": "Write at least one sentence.",
+      "long": "Shorten it to {max} characters.",
+      "tooMany": "A few messages from you have already arrived in the last hour. Please try again later.",
+      "failed": "The message wasn’t sent, the problem is on my side. Your text is still here, try again in a moment."
+    }
+  }
+}

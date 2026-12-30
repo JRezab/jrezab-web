@@ -1,0 +1,7 @@
+# Balíček se smí nainstalovat až den po vydání (ochrana proti napadeným vydáním).
+minimumReleaseAge: 1440
+onlyBuiltDependencies:
+  - '@parcel/watcher'
+  - '@tailwindcss/oxide'
+  - esbuild
+  - vue-demi

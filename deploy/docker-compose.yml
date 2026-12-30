@@ -1,0 +1,26 @@
+# jrezab.cz na VPS. HTTPS dělá sdílený Caddy (/srv/caddy), se kterým se web potkává v síti „web“.
+# Na serveru: /srv/jrezab-web/.env (klíč k Resendu a cílová adresa) a /srv/jrezab-web/src (kód)
+#   docker compose -p jrezab-web -f src/deploy/docker-compose.yml --env-file .env up -d --build
+name: jrezab-web
+
+services:
+  app:
+    build:
+      context: ..
+    restart: unless-stopped
+    mem_limit: 256m
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      NUXT_RESEND_API_KEY: ${NUXT_RESEND_API_KEY:?chybí NUXT_RESEND_API_KEY}
+      NUXT_CONTACT_TO: ${NUXT_CONTACT_TO:?chybí NUXT_CONTACT_TO}
+    logging:
+      options: { max-size: 1m, max-file: "3" }
+    networks:
+      web:
+        aliases: [jrezab-web]
+
+networks:
+  web:
+    external: true
