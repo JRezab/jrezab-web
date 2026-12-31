@@ -1,13 +1,13 @@
 {
   "meta": {
     "title": "Jiří Řežáb {'|'} Vývoj softwaru",
-    "description": "Programuju weby, mobilní appky a nástroje do Windows. Taky hru o upírovi. Ukázky a kontakt."
+    "description": "Programuji weby, mobilní aplikace a nástroje pro Windows. A také hru o upírovi. Ukázky a kontakt."
   },
   "nav": { "label": "Hlavní", "projects": "Projekty", "contact": "Kontakt" },
   "made": "Z čeho",
   "state": "Stav",
   "uvod": {
-    "text": "Programuju weby, mobilní appky a nástroje do Windows. Taky hru o upírovi.",
+    "text": "Programuji weby, mobilní aplikace a nástroje pro Windows. A také hru o upírovi.",
     "write": "Napiš mi",
     "work": "Co jsem vytvořil"
   },

@@ -157,6 +157,7 @@ const others = [
         <h2 id="kontakt-nadpis" class="nadpis velky">{{ t('kontakt.title') }}</h2>
         <p class="mt-5 max-w-[30em] text-pretty">{{ t('kontakt.text') }}</p>
         <ContactForm @sent="act('kontakt', 'send')" @again="act('kontakt', 'again')" />
+        <p class="mt-10"><a class="odkaz" rel="me" href="https://github.com/JRezab">github.com/JRezab</a></p>
       </section>
     </main>
 

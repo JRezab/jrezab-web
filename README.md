@@ -1,42 +1,30 @@
 # jrezab.cz
 
-Osobní stránka: kdo jsem, co jsem naprogramoval a kontaktní formulář. Nuxt 4 + Nuxt UI 4.
+Source code of my personal website, [jrezab.cz](https://jrezab.cz/en). Nuxt 4, Nuxt UI, Czech and English.
 
-Běží na VPS, nasazení popisuje [deploy/README.md](deploy/README.md).
+The whole page is one dot display. As you scroll, the dots of one project rearrange into the next and the page takes on its colours. The carons in my name are bats from the game I am making. Point at them and they fly off.
+
+## Run it
 
 ```bash
 pnpm install
-pnpm dev --port 3100    # http://127.0.0.1:3100
-pnpm typecheck
-pnpm build              # .output, spouští se přes node .output/server/index.mjs
+pnpm dev
 ```
 
-## Nápad
+Without the settings from `.env.example` the contact form runs in a test mode and only logs the message.
 
-Celá stránka je jeden bodový displej. Všechno, co je na ní vidět, stojí na mřížce: pixely ve hře, obkladačky,
-dot-matrix v appce pro telefon, QR kód. Při scrollování se body jednoho projektu přeskládají do dalšího a stránka převezme jeho barvy.
-Háčky ve jméně jsou netopýři ze hry o upírovi: v `jrezab.cz` na ně není místo, tak přiletí až sem. Najetím myší se vyplaší.
+## Where things are
 
-## Kde co je
-
-| Kde | Co |
+| Path | What |
 |---|---|
-| `i18n/locales/cs.json`, `en.json` | všechny texty, čeština je na `/`, angličtina na `/en` |
-| `app/pages/index.vue` | pořadí sekcí, tlačítka, z čeho projekty jsou |
-| `app/assets/css/main.css` | barvy jednotlivých scén (`data-scene`), písma, tlačítka, formulář |
-| `app/stage/engine.ts` | displej: mřížka, vykreslení, přelet bodů mezi scénami |
-| `app/stage/scenes/*.ts` | co displej u které sekce kreslí |
-| `app/stage/sprites.json` | postavy a písmo ze hry, generuje `pnpm sprites` z vedlejší složky `pixel-roguelite` |
-| `server/api/kontakt.post.ts` | formulář → e-mail přes Resend |
-| `shared/utils/` | kontrola formuláře (prohlížeč i server) |
+| `app/stage/engine.ts` | the display: grid, drawing, dots flying between scenes |
+| `app/stage/scenes/` | what the display shows in each section |
+| `app/pages/index.vue` | sections and buttons |
+| `app/assets/css/main.css` | colours of each scene |
+| `i18n/locales/` | all texts |
+| `server/api/kontakt.post.ts` | contact form, sent through Resend |
+| `deploy/` | how it gets to my server (in Czech) |
 
-Nová sekce = soubor v `scenes/`, zápis v `scenes/index.ts`, barvy v `main.css`, texty v obou jazycích a `<ProjectSection>` v `pages/index.vue`.
-Při omezeném pohybu v systému (`prefers-reduced-motion`) se nic neanimuje a scény mají jediný klidový snímek.
+With `prefers-reduced-motion` nothing moves and each scene has a single still frame.
 
-## Formulář
-
-Nastavení je v `.env` podle `.env.example`. Bez klíče běží při vývoji zkušební režim (zpráva jde jen do logu a stránka to napíše),
-v produkci formulář ohlásí chybu, aby se žádná zpráva tiše neztratila. Proti robotům: skryté pole, odeslání nejdřív po 3 s,
-3 zprávy za hodinu z jedné IP, 40 denně celkem. Limity jsou v paměti, restart je vynuluje.
-
-Písma: Handjet (Rosetta, Brno) a Atkinson Hyperlegible Next, obojí OFL, servírují se z webu.
+Fonts: Handjet and Atkinson Hyperlegible Next, both under the OFL.
