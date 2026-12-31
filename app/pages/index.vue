@@ -66,10 +66,11 @@ const others = [
 <template>
   <div>
     <header class="absolute inset-x-0 top-0 z-30 flex h-12 items-center justify-between px-(--gutter) lg:h-18">
-      <span class="font-semibold">jrezab.cz</span>
-      <nav class="flex gap-4 sm:gap-6" :aria-label="t('nav.label')">
+      <span class="font-semibold max-[22rem]:hidden">jrezab.cz</span>
+      <nav class="ml-auto flex items-center gap-4 sm:gap-6" :aria-label="t('nav.label')">
         <a class="odkaz" href="#hra">{{ t('nav.projects') }}</a>
         <a class="odkaz" href="#kontakt">{{ t('nav.contact') }}</a>
+        <a class="-m-1.5 p-1.5" rel="me" href="https://github.com/JRezab" aria-label="GitHub"><UIcon name="i-lucide-github" class="block size-5.5" /></a>
         <NuxtLink class="odkaz" :to="switchLocalePath(other.code)" :lang="other.code" :hreflang="other.code" :aria-label="other.name">
           <span class="sm:hidden">{{ other.code.toUpperCase() }}</span><span class="max-sm:hidden">{{ other.name }}</span>
         </NuxtLink>
@@ -157,7 +158,6 @@ const others = [
         <h2 id="kontakt-nadpis" class="nadpis velky">{{ t('kontakt.title') }}</h2>
         <p class="mt-5 max-w-[30em] text-pretty">{{ t('kontakt.text') }}</p>
         <ContactForm @sent="act('kontakt', 'send')" @again="act('kontakt', 'again')" />
-        <p class="mt-10"><a class="odkaz" rel="me" href="https://github.com/JRezab">github.com/JRezab</a></p>
       </section>
     </main>
 
